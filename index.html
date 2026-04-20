@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Inventory System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase v8 CDN -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+    <!-- ================= LOGIN PAGE ================= -->
+    <div id="loginPage" class="center-container">
+        <div class="login-card">
+            <h2>Medical Inventory Login</h2>
+
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+
+            <button id="loginBtn">Login</button>
+        </div>
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+    <div id="dashboard" style="display: none;">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <h1>Medical Inventory System</h1>
+            <button id="logoutBtn">Logout</button>
+        </div>
+
+        <!-- Input Section -->
+        <div class="input-row">
+
+            <input type="text" id="medicineName" placeholder="Medicine Name">
+            <input type="number" id="quantity" placeholder="Quantity">
+            <input type="text" id="unit" placeholder="Unit (mg/ml/pcs)">
+            <input type="number" id="price" placeholder="Price">
+            <input type="text" id="currency" placeholder="₹">
+
+            <!-- New Fields -->
+            <input type="date" id="expiry">
+            <input type="text" id="batch" placeholder="Batch No">
+
+            <button id="addBtn">Add</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medicine Name</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Expiry</th>
+                        <th>Batch</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTable">
+                    <!-- Data will come here -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- ================= EDIT MODAL ================= -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+
+            <h2>Edit Medicine</h2>
+
+            <input type="text" id="editName">
+            <input type="number" id="editQuantity">
+            <input type="text" id="editUnit">
+            <input type="number" id="editPrice">
+            <input type="text" id="editCurrency">
+            <input type="date" id="editExpiry">
+            <input type="text" id="editBatch">
+
+            <button id="saveEditBtn">Save</button>
+            <button id="closeModalBtn">Cancel</button>
+
+        </div>
+    </div>
+
+    <!-- 🔥 Firebase Config (ADDED) -->
+    <script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyAwk2TKeveL-ey7-eeaFRm8g5i-ejKa1tc",
+        authDomain: "medical-inventory-e780b.firebaseapp.com",
+        databaseURL: "https://medical-inventory-e780b-default-rtdb.asia-southeast1.firebasedatabase.app/",
+        projectId: "medical-inventory-e780b",
+        storageBucket: "medical-inventory-e780b.firebasestorage.app",
+        messagingSenderId: "305686546920",
+        appId: "1:305686546920:web:75b6a1aaae89633f1a3c5d"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    // Database reference
+    const db = firebase.database();
+    </script>
+
+    <!-- JS -->
+    <script src="app.js"></script>
+
+</body>
+</html>
